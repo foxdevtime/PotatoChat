@@ -1,0 +1,36 @@
+# src/main/resources/plugin.yml
+
+name: PotatoChat
+version: '${version}'
+main: xyz.foxdevtime.potatochat.PotatoChat
+api-version: '${api_mc_ver}'
+prefix: PotatoChat
+authors: [foxdevtime]
+description: Extremely lightweight and optimized chat plugin.
+softdepend:
+  - Vault
+  - PlaceholderAPI
+
+commands:
+  pchat:
+    description: Main plugin command
+    usage: /pchat reload
+    permission: pchat.admin
+    aliases: [potatochat, pc]
+
+permissions:
+  pchat.admin:
+    description: Full access to manage the plugin
+    default: op
+  pchat.bypass.cooldown:
+    description: Bypass chat cooldowns
+    default: op
+  pchat.bypass.newbie:
+    description: Bypass newbie restrictions
+    default: op
+  pchat.color:
+    description: Permission to use colors in chat (&)
+    default: op
+  pchat.rgb:
+    description: Permission to use HEX colors (&#RRGGBB)
+    default: op

@@ -1,0 +1,94 @@
+# resources/config.yml
+
+# ======================================================
+#         POTATO CHAT CONFIGURATION :D
+#      The lightest and crispest chat plugin
+# ======================================================
+
+# Time settings for placeholders
+# You know, how 'minutes' and 'seconds' are written
+time-format:
+  minutes: "min"
+  seconds: "sec"
+
+# ------------------------------------------------------
+# Channel Settings
+# Here's the fun part. Add as many as you want!
+# The plugin uses the prefix to identify the channel
+# A channel with an empty prefix ("") is the default chat
+# ------------------------------------------------------
+channels:
+  # Local chat, for whispering to neighbors
+  local:
+    format: "&7[L] {prefix}&r {player}&7: &f{message}"
+    radius: 100     # Heard only within 100 blocks
+    prefix: ""      # No symbol needed before message
+    cooldown: 3     # 3 sec cooldown so they don't flood
+    permission: ""  # Empty = available to everyone
+
+  # Global chat for important discussions
+  global:
+    format: "&a[G] {prefix}&r &c{player} {suffix}&7: &f{message}"
+    radius: -1      # -1 means heard across the whole server
+    prefix: "!"     # Put an exclamation mark before text
+    cooldown: 3
+    permission: "pchat.channel.global" # Needs permission
+
+  # Staff chat, to discuss hackers and drink coffee
+  staff:
+    format: "&e[STAFF] &b{player}&7: &f{message}"
+    radius: -1
+    prefix: "@"     # Use the @ symbol
+    cooldown: 0     # Admins can spam xD
+    permission: "pchat.staff"
+
+# ------------------------------------------------------
+# Newbie Anti-Spam
+# Let them play a bit before writing garbage
+# ------------------------------------------------------
+newbie-chat:
+  enabled: true
+  required-playtime: 600 # 600 seconds = 10 minutes
+  # Commands they can't use until they play enough
+  blocked-commands:
+    - "/m"
+    - "/pm"
+    - "/msg"
+    - "/t"
+    - "/tell"
+    - "/w"
+    - "/whisper"
+
+# ------------------------------------------------------
+# Auto-Messages
+# Ads, tips, and other useful info in chat
+# ------------------------------------------------------
+auto-messages:
+  enabled: true
+  random: true    # Send randomly or in order?
+  interval: 300   # Every 5 minutes (in seconds)
+
+  # Message lists (numbers 1, 2, 3 are just for order)
+  list:
+    1:
+      - "&a[Info] &fWelcome to our server!"
+      - "&a[Info] &fDon't forget to visit our site &nexample.com <3"
+    2:
+      - "&b[Tip] &fUse &e! &fbefore your message for global chat :)"
+    3:
+      - "&6[Donate] &fDiscounts on ranks until the weekend, hurry up!"
+    news:
+      - "&6&lPOTATO CHAT - incredibly optimized, fast chat manager!!"
+
+# ------------------------------------------------------
+# Plugin Messages and Translation
+# Color it up however you want (&)
+# ------------------------------------------------------
+messages:
+  no-permission: "&c[PotatoChat] &6You don't have permission to write here :("
+  command-no-perm: "&c[PotatoChat] &6You don't have permission!"
+  command-usage: "&6[PotatoChat] &fUsage: &e/pchat reload"
+  cooldown: "&c[PotatoChat] &6Easy there! Wait another &e{time} {unit}&6."
+  newbie-chat: "&c[PotatoChat] &6Newbies can't type yet. Run around for: &e{left_min} {min_unit} {left_sec} {sec_unit}"
+  newbie-command: "&c[PotatoChat] &6This command isn't for newbies, sorry"
+  reload: "&a[PotatoChat] Config reloaded, everything is fine!"
